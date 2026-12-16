@@ -711,3 +711,19 @@ body.store.fx .card .xp .xp-cta button.xp-close-cta{display:none}
    Causa: .xp-media tinha position:sticky;top:96px (V25) — no computador a coluna da foto
    "grudava" abaixo do menu e deslizava em relação ao texto ao rolar. Agora rola junto com o resto. */
 body.store .xp-media,body.store.fx .card .xp-media{position:static!important;top:auto!important;align-self:start;transform:none}
+
+/* ===== V26.7 (16/12/2026) =====
+   1) "Tenho interesse" travado no layout: sem sticky (no computador e no celular), logo abaixo do preço.
+      Antes era position:sticky e acompanhava a rolagem por cima do título e do texto. */
+body.store .xp-cta,body.store.fx .card .xp .xp-cta,html.v26-lock .xp-cta{position:static!important;bottom:auto!important}
+@media(max-width:720px){
+  body.store.fx .card .xp .xp-cta{padding:0;margin:4px 0 2px;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+}
+/* 2) Abertura mais longa (~3,4 s): o selo entra (1,1 s), fica parado e a tela sobe suave (0,8 s a partir de 2,6 s).
+      O app.js tira a abertura em 3,5 s. Qualquer toque, tecla ou rolagem continua pulando na hora. */
+html.intro-on body.store.fx .intro{animation:fx-intro-out .8s cubic-bezier(.7,0,.2,1) 2.6s forwards}
+/* 3) Selo em vetor (SVG dentro do index.html): nítido em qualquer tela/zoom, sem a sombra granulada do PNG. */
+.intro .intro-seal{display:block;width:clamp(96px,10vw,140px);height:auto;color:#0a0a0a;overflow:visible;animation:fx-intro-seal 1.1s cubic-bezier(.2,.8,.2,1) both}
+.intro span{animation:v267-fade .6s .5s both}
+@keyframes v267-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.intro .intro-seal,.intro span{animation:none}}

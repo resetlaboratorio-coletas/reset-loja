@@ -102,7 +102,7 @@ function initBanners(slides,navigate){
   let ticking=false;
   function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{const max=root.scrollHeight-innerHeight;bar?.style.setProperty('--p',max>0?(scrollY/max).toFixed(4):0);document.body.classList.toggle('is-scrolled',scrollY>40);ticking=false;});}
   addEventListener('scroll',onScroll,{passive:true});onScroll();
-  setTimeout(()=>root.classList.remove("intro-on"),2100);
+  setTimeout(()=>root.classList.remove("intro-on"),3500); /* V26.7: abertura ~3,4 s */
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduced||!('IntersectionObserver' in window))return;
   const io=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}},{rootMargin:'0px 0px -8% 0px'});
