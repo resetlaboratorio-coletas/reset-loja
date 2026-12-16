@@ -739,3 +739,5 @@ html.intro-on body.store.fx .intro{animation:fx-intro-out .8s cubic-bezier(.7,0,
 .footer-map address{font-style:normal;line-height:1.5;color:#c9d0c2}
 .store .footer-main .footer-map a.map-link{color:var(--reset-lime,#7cff00);font-weight:650}
 @media(max-width:720px){.footer-map .map-frame{aspect-ratio:4/3;border-radius:14px}}
+/* V33 rodapé cabe inteiro na tela abaixo do menu */
+@media(min-width:721px){.footer-map .map-frame{aspect-ratio:auto;height:clamp(150px,24vh,210px)}html body.store.fx .footer-giant{font-size:clamp(70px,min(22vw,calc((100vh - 640px) / 1.2)),300px);margin:clamp(4px,1.2vh,20px) 0 clamp(6px,1.4vh,18px)}html body.store .footer-inner{padding-top:clamp(20px,3.5vh,40px)}html body.store .footer-main{padding-bottom:clamp(14px,2.5vh,28px)}}
