@@ -727,3 +727,6 @@ html.intro-on body.store.fx .intro{animation:fx-intro-out .8s cubic-bezier(.7,0,
 .intro span{animation:v267-fade .6s .5s both}
 @keyframes v267-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.intro .intro-seal,.intro span{animation:none}}
+
+/* V31 SEO: título só para o Google e leitores de tela */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}

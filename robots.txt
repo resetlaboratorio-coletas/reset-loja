@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://resetinformatica.com.br/sitemap.xml
